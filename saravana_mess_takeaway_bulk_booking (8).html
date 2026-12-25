@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saravana Mess | Pure South Indian Vegetarian Takeaway & Bulk Booking</title>
+    <meta name="description" content="Order fresh pure South Indian vegetarian takeaway or schedule bulk catering orders from Saravana Mess with real-time packed & ready alerts.">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#14532D',
+                        forestDark: '#0D3B1E',
+                        forestLight: '#DCFCE7',
+                        saffron: '#D97706',
+                        saffronBright: '#F59E0B',
+                        saffronLight: '#FEF3C7',
+                        maroon: '#7C2D12',
+                        cream: '#FFFBEB',
+                        charcoal: '#1F2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFBEB;
+            color: #1F2937;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .shadow-card {
+            box-shadow: 0 8px 28px rgba(20, 83, 45, 0.08);
+        }
+        .badge-veg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            border: 1.5px solid #14532D;
+            border-radius: 3px;
+            background: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .badge-veg::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #14532D;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+        }
+        .img-zoom {
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.07);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.92); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(0.92); opacity: 0.9; }
+        }
+        .bell-pulse {
+            animation: pulse-ring 1.6s ease-in-out infinite;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 9999px;
+        }
+        /* Crisp Uniform Quantity Stepper & Add Button (zero layout shift) */
+        .btn-press {
+            transition: transform 0.14s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.95);
+        }
+        .qty-control-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 36px;
+            min-width: 108px;
+            border-radius: 9999px;
+            overflow: hidden;
+            font-variant-numeric: tabular-nums;
+        }
+        .qty-stepper-btn {
+            width: 34px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+            line-height: 1;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .qty-stepper-btn:active {
+            transform: scale(0.9);
+        }
+        /* Custom Styled Range Slider for Alert Volume */
+        input[type="range"].volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: linear-gradient(to right, #D97706 0%, #14532D 100%);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2.5px solid #14532D;
+            box-shadow: 0 2px 6px rgba(20, 83, 45, 0.35);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type="range"].volume-slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 2.5px solid #14532D;
+            box-shadow: 0 2px 6px rgba(20, 83, 45, 0.35);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200/70 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Inline SVG Logo -->
+                <div class="flex items-center gap-2.5 cursor-pointer" onclick="handleLogoClick()">
+                    <svg viewBox="0 0 48 48" class="w-10 h-10 sm:w-11 sm:h-11 flex-shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="48" height="48" rx="12" fill="#1B5E20"/>
+                        <!-- Banana Leaf Curve -->
+                        <path d="M10 30 C10 19, 21 12, 37 14 C37 28, 28 36, 13 35 C11 34, 10 32, 10 30 Z" fill="#E6A100"/>
+                        <path d="M13 33 C20 26, 28 21, 35 16" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        <!-- Steam Dots -->
+                        <circle cx="19" cy="11" r="1.8" fill="#FFFBF2"/>
+                        <circle cx="25" cy="9" r="1.8" fill="#FFFBF2"/>
+                        <circle cx="31" cy="11" r="1.5" fill="#FFFBF2"/>
+                    </svg>
+                    <div class="leading-tight">
+                        <div class="font-heading font-extrabold text-lg sm:text-xl text-forest tracking-tight">Saravana Mess</div>
+                        <div class="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-amber-700 uppercase tracking-wider">
+                            <span class="badge-veg" style="width:12px;height:12px;"></span>
+                            <span>Pure South Indian Veg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Actions (Dynamic based on Auth State) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Unauthenticated Role Shortcut -->
+                    <div id="headerGuestActions" class="flex items-center gap-2">
+                        <button onclick="openAuthModal('customer')" class="text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-full bg-forest text-white hover:bg-forestDark transition">
+                            Customer Login
+                        </button>
+                        <button onclick="openAuthModal('admin')" class="text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-full border border-saffron bg-saffronLight text-charcoal hover:bg-amber-200 transition">
+                            Admin
+                        </button>
+                    </div>
+
+                    <!-- Customer Logged-In Actions -->
+                    <div id="headerCustomerActions" class="hidden items-center gap-2 sm:gap-3">
+                        <div class="hidden md:flex flex-col text-right leading-tight pr-1">
+                            <span id="headerCustomerName" class="text-sm font-bold text-charcoal">Guest</span>
+                            <span id="headerCustomerId" class="text-[11px] font-bold text-forest bg-forestLight px-2 py-0.5 rounded-full inline-block ml-auto">SM-1001</span>
+                        </div>
+
+                        <!-- Alert Sound & Volume Control Widget (Customer Header) -->
+                        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream border border-amber-200 shadow-sm">
+                            <button type="button" onclick="toggleMute()" class="mute-toggle-btn p-1 rounded-full hover:bg-amber-100 text-forest transition btn-press" title="Mute / Unmute Order Alerts" aria-label="Toggle alert sound">
+                                <svg class="w-4 h-4 vol-icon-on" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+                                <svg class="w-4 h-4 vol-icon-off hidden text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+                            </button>
+                            <input type="range" min="0" max="100" value="75" oninput="setAlertVolume(this.value)" class="volume-slider vol-range-input w-20" aria-label="Alert chime volume">
+                            <span class="vol-percent-label text-[11px] font-bold text-charcoal w-8 text-right tabular-nums">75%</span>
+                            <button type="button" onclick="testAlertChime()" class="px-2 py-0.5 rounded-full bg-forest text-white hover:bg-forestDark text-[10px] font-bold transition btn-press">Test</button>
+                        </div>
+
+                        <!-- Notification Bell -->
+                        <div class="relative">
+                            <button id="notifBellBtn" onclick="toggleNotifDropdown()" class="relative p-2.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-forest transition" aria-label="Order notifications">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                                </svg>
+                                <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center bell-pulse">0</span>
+                            </button>
+
+                            <!-- Notification Dropdown -->
+                            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-amber-200 z-50 overflow-hidden">
+                                <div class="px-4 py-3 bg-forest text-white flex items-center justify-between">
+                                    <span class="font-heading font-bold text-sm">Order Alerts</span>
+                                    <button onclick="markAllNotificationsRead()" class="text-[11px] font-semibold text-amber-200 hover:text-white underline">Mark all read</button>
+                                </div>
+                                <div id="notifList" class="max-h-80 overflow-y-auto custom-scroll divide-y divide-gray-100">
+                                    <div class="p-6 text-center text-sm text-gray-500">No alerts yet.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Drawer Trigger -->
+                        <button onclick="openCartDrawer()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-forest text-white hover:bg-forestDark transition shadow-sm">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            <span id="headerCartCount" class="text-xs sm:text-sm font-bold">0</span>
+                        </button>
+
+                        <!-- Logout -->
+                        <button onclick="logout()" class="p-2 sm:px-3 sm:py-2 rounded-full border border-gray-200 text-gray-600 hover:bg-red-50 hover:text-red-700 hover:border-red-200 transition text-xs font-semibold" title="Logout">
+                            <span class="hidden sm:inline">Logout</span>
+                            <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Admin Logged-In Actions -->
+                    <div id="headerAdminActions" class="hidden items-center gap-2 sm:gap-3">
+                        <!-- Alert Sound & Volume Control Widget (Admin Header) -->
+                        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream border border-amber-200 shadow-sm">
+                            <button type="button" onclick="toggleMute()" class="mute-toggle-btn p-1 rounded-full hover:bg-amber-100 text-forest transition btn-press" title="Mute / Unmute Order Alerts" aria-label="Toggle alert sound">
+                                <svg class="w-4 h-4 vol-icon-on" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+                                <svg class="w-4 h-4 vol-icon-off hidden text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+                            </button>
+                            <input type="range" min="0" max="100" value="75" oninput="setAlertVolume(this.value)" class="volume-slider vol-range-input w-20" aria-label="Alert chime volume">
+                            <span class="vol-percent-label text-[11px] font-bold text-charcoal w-8 text-right tabular-nums">75%</span>
+                            <button type="button" onclick="testAlertChime()" class="px-2 py-0.5 rounded-full bg-saffron text-charcoal hover:bg-amber-400 text-[10px] font-bold transition btn-press">Test</button>
+                        </div>
+
+                        <button onclick="openAppsScriptDrawer()" class="btn-press px-3 py-1.5 rounded-full bg-forestLight border border-green-300 text-forest hover:bg-green-200 font-bold text-xs flex items-center gap-1.5 transition">
+                            <span id="headerSyncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+                            <span>Apps Script Sync</span>
+                        </button>
+                        <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-saffronLight border border-saffron text-maroon font-bold text-xs uppercase tracking-wide">Admin Panel</span>
+                        <button onclick="logout()" class="px-3 py-2 rounded-full border border-gray-200 text-gray-700 hover:bg-red-50 hover:text-red-700 text-xs font-semibold transition">
+                            Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Alert Banner (appears when an order becomes Packed/Ready) -->
+    <div id="liveReadyBanner" class="hidden bg-forest text-white border-b-4 border-saffron">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-saffron text-charcoal font-bold text-lg flex-shrink-0">!</span>
+                <div class="text-xs sm:text-sm">
+                    <div id="liveReadyTitle" class="font-heading font-bold">Order Ready for Pickup!</div>
+                    <div id="liveReadyText" class="text-green-100">Your order is packed & ready at Saravana Mess.</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="switchCustomerTab('orders'); dismissReadyBanner();" class="px-3 py-1.5 rounded-full bg-saffron text-charcoal font-bold text-xs hover:bg-amber-400 transition">View Order</button>
+                <button onclick="dismissReadyBanner()" class="p-1 text-green-200 hover:text-white" aria-label="Dismiss banner">&times;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-grow">
+
+        <!-- 1. LANDING / AUTH VIEW (Shown when logged out) -->
+        <section id="viewLanding">
+            <!-- Full-Bleed Hero Banner with Appetizing South Indian Feast -->
+            <div class="relative overflow-hidden bg-forestDark text-white">
+                <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1800&q=85"
+                     onerror="this.onerror=null;this.src='https://placehold.co/1800x900/14532D/F59E0B?text=Saravana+Mess+South+Indian+Feast';"
+                     alt="Authentic South Indian Banana Leaf Feast"
+                     class="absolute inset-0 w-full h-full object-cover opacity-40">
+                <div class="absolute inset-0 bg-gradient-to-r from-forestDark/95 via-forestDark/80 to-maroon/70"></div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        <!-- Left Hero Pitch -->
+                        <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffronLight/20 text-amber-200 font-bold text-xs uppercase tracking-wider border border-amber-300/40 backdrop-blur-sm">
+                                <span class="badge-veg" style="width:12px;height:12px;"></span>
+                                100% Pure Vegetarian Heritage Kitchen
+                            </span>
+                            <h1 class="font-heading font-extrabold text-3xl sm:text-5xl text-white leading-tight drop-shadow">
+                                Authentic <span class="text-saffronBright">Saravana Mess</span> Takeaway &amp; Bulk Orders
+                            </h1>
+                            <p class="text-amber-50/90 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+                                Steaming hot Idli, crispy Ghee Roast Dosa, Pongal, Poori Masala, and Banana Leaf Meals—ready when you arrive. Order for instant takeaway or schedule future bulk catering with live Pack &amp; Ready alerts.
+                            </p>
+
+                            <!-- Quick Stats Strip -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-xl mx-auto lg:mx-0 pt-2">
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/20 text-center">
+                                    <div class="font-heading font-extrabold text-saffronBright text-sm sm:text-base">Pure Veg</div>
+                                    <div class="text-[10px] text-amber-100 font-medium">Traditional Taste</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/20 text-center">
+                                    <div class="font-heading font-extrabold text-saffronBright text-sm sm:text-base">Fresh</div>
+                                    <div class="text-[10px] text-amber-100 font-medium">Made to Order</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/20 text-center">
+                                    <div class="font-heading font-extrabold text-saffronBright text-sm sm:text-base">Any Time</div>
+                                    <div class="text-[10px] text-amber-100 font-medium">Custom Pickup</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3 border border-white/20 text-center">
+                                    <div class="font-heading font-extrabold text-saffronBright text-sm sm:text-base">Bulk</div>
+                                    <div class="text-[10px] text-amber-100 font-medium">Event Catering</div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                                <a href="#signatureGallery" class="px-5 py-2.5 rounded-full bg-saffronBright hover:bg-amber-400 text-forestDark font-heading font-bold text-xs sm:text-sm shadow-lg transition">
+                                    Explore Specialties
+                                </a>
+                                <button onclick="quickDemoCustomer()" class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/40 text-white font-heading font-bold text-xs sm:text-sm backdrop-blur-sm transition">
+                                    Fill Demo Customer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Auth Card -->
+                        <div class="lg:col-span-6">
+                            <div class="glass-panel text-charcoal rounded-3xl shadow-2xl border border-amber-200/80 overflow-hidden max-w-md mx-auto">
+                                <!-- Attractive Login Banner Strip -->
+                                <div class="relative h-28 overflow-hidden bg-forestDark">
+                                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=85"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/900x300/14532D/F59E0B?text=Fresh+Pure+Veg+Meals';"
+                                         alt="Fresh South Indian Dosa & Tiffin"
+                                         class="w-full h-full object-cover opacity-90">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-forestDark/90 via-forestDark/35 to-transparent flex items-end p-4">
+                                        <div class="flex items-center justify-between w-full text-white">
+                                            <div>
+                                                <div class="font-heading font-bold text-sm leading-tight">Saravana Mess Portal</div>
+                                                <div class="text-[11px] text-amber-200">Hot Takeaway &amp; Bulk Booking</div>
+                                            </div>
+                                            <span class="px-2.5 py-1 rounded-full bg-saffronBright text-forestDark font-extrabold text-[10px] uppercase tracking-wide shadow">Live Alerts</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Top Role Switcher -->
+                                <div class="grid grid-cols-2 bg-amber-50/90 p-1.5 gap-1.5 border-b border-amber-100">
+                                    <button id="landingTabCustomer" onclick="setLandingAuthRole('customer')" class="py-2.5 rounded-2xl text-sm font-bold bg-forest text-white shadow-sm transition">
+                                        Customer Portal
+                                    </button>
+                                    <button id="landingTabAdmin" onclick="setLandingAuthRole('admin')" class="py-2.5 rounded-2xl text-sm font-bold text-gray-600 hover:text-charcoal transition">
+                                        Admin Login
+                                    </button>
+                                </div>
+
+                                <!-- Customer Auth Panel -->
+                                <div id="landingCustomerPanel" class="p-6 sm:p-7">
+                                    <div class="flex gap-4 border-b border-gray-100 pb-3 mb-5">
+                                        <button id="custModeLoginBtn" onclick="setCustomerAuthMode('login')" class="font-heading font-bold text-sm text-forest border-b-2 border-forest pb-1">Login</button>
+                                        <button id="custModeSignupBtn" onclick="setCustomerAuthMode('signup')" class="font-heading font-bold text-sm text-gray-400 hover:text-charcoal pb-1">Sign Up (Get User ID)</button>
+                                    </div>
+
+                                    <!-- Customer Login Form -->
+                                    <form id="customerLoginForm" class="space-y-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number</label>
+                                            <input type="tel" id="loginMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm bg-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+                                            <input type="password" id="loginPassword" required placeholder="Enter password"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm bg-white">
+                                        </div>
+                                        <button type="submit" class="w-full py-3 rounded-xl bg-forest hover:bg-forestDark text-white font-heading font-bold text-sm transition shadow-md">
+                                            Sign In to Order
+                                        </button>
+                                        <div class="p-3 rounded-xl bg-forestLight/80 border border-green-200 text-xs text-forest flex items-center justify-between gap-2">
+                                            <span><strong>Demo:</strong> 9876543210 / 1234</span>
+                                            <button type="button" onclick="quickDemoCustomer()" class="font-bold underline hover:text-forestDark">Quick Fill</button>
+                                        </div>
+                                    </form>
+
+                                    <!-- Customer Sign Up Form -->
+                                    <form id="customerSignupForm" class="hidden space-y-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
+                                            <input type="text" id="signupName" required placeholder="e.g., Karthik Sundaram"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm bg-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-700 mb-1">Mobile Number</label>
+                                            <input type="tel" id="signupMobile" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm bg-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-700 mb-1">Create Password</label>
+                                            <input type="password" id="signupPassword" required minlength="4" placeholder="Minimum 4 characters"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm bg-white">
+                                        </div>
+                                        <button type="submit" class="w-full py-3 rounded-xl bg-saffron hover:bg-amber-600 text-white font-heading font-bold text-sm transition shadow-md">
+                                            Create Account &amp; Get Unique ID
+                                        </button>
+                                        <p class="text-[11px] text-gray-500 text-center">You will receive a unique Customer ID (e.g., <strong>SM-1002</strong>) to track orders &amp; alerts.</p>
+                                    </form>
+                                </div>
+
+                                <!-- Admin Auth Panel -->
+                                <div id="landingAdminPanel" class="hidden p-6 sm:p-7">
+                                    <div class="mb-5">
+                                        <h3 class="font-heading font-bold text-lg text-charcoal">Admin Kitchen Login</h3>
+                                        <p class="text-xs text-gray-500">Manage takeaway &amp; bulk orders, confirm packing, and record data to Google Sheets.</p>
+                                    </div>
+                                    <form id="adminLoginForm" class="space-y-4">
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-700 mb-1">Admin ID</label>
+                                            <input type="text" id="adminIdInput" required placeholder="admin"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-saffron focus:ring-2 focus:ring-amber-200 outline-none text-sm bg-white">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-700 mb-1">PIN / Password</label>
+                                            <input type="password" id="adminPinInput" required placeholder="••••"
+                                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-saffron focus:ring-2 focus:ring-amber-200 outline-none text-sm bg-white">
+                                        </div>
+                                        <button type="submit" class="w-full py-3 rounded-xl bg-maroon hover:bg-amber-900 text-white font-heading font-bold text-sm transition shadow-md">
+                                            Open Admin Dashboard
+                                        </button>
+                                        <div class="p-3 rounded-xl bg-saffronLight border border-saffron/40 text-xs text-charcoal flex items-center justify-between gap-2">
+                                            <span><strong>Demo:</strong> admin / 1234</span>
+                                            <button type="button" onclick="quickDemoAdmin()" class="font-bold text-forest underline">Quick Fill</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature Specialties Gallery Showcase -->
+            <div id="signatureGallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-saffron">Fresh From Our Kitchen</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-forest mt-1">Signature Specialties</h2>
+                    <p class="text-sm text-gray-600 mt-2">Every dish is prepared fresh with pure cow ghee, cold-pressed oils, and hand-ground South Indian spices.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Specialty 1 -->
+                    <div class="group relative rounded-3xl overflow-hidden shadow-card aspect-[4/3] bg-forestDark">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/14532D/F59E0B?text=Soft+Idli+%26+Sambar';"
+                             alt="Soft Idli & Sambar" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-saffronBright">Morning Classic</span>
+                            <h3 class="font-heading font-bold text-lg">Steaming Soft Idli</h3>
+                            <p class="text-xs text-gray-200">Served with aromatic vegetable sambar &amp; fresh coconut chutney.</p>
+                        </div>
+                    </div>
+
+                    <!-- Specialty 2 -->
+                    <div class="group relative rounded-3xl overflow-hidden shadow-card aspect-[4/3] bg-forestDark">
+                        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/7C2D12/FEF3C7?text=Ghee+Roast+Dosa';"
+                             alt="Ghee Roast Dosa" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-saffronBright">House Favorite</span>
+                            <h3 class="font-heading font-bold text-lg">Crispy Ghee Roast Dosa</h3>
+                            <p class="text-xs text-gray-200">Golden, paper-crisp roast drizzled with pure aromatic ghee.</p>
+                        </div>
+                    </div>
+
+                    <!-- Specialty 3 -->
+                    <div class="group relative rounded-3xl overflow-hidden shadow-card aspect-[4/3] bg-forestDark">
+                        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/D97706/FFFFFF?text=Mini+Tiffin+Combo';"
+                             alt="Mini Tiffin Combo" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-saffronBright">Best Value</span>
+                            <h3 class="font-heading font-bold text-lg">Saravana Mini Tiffin</h3>
+                            <p class="text-xs text-gray-200">Idli, Pongal, Mini Dosa, Vada &amp; Kesari on one joyful plate.</p>
+                        </div>
+                    </div>
+
+                    <!-- Specialty 4 -->
+                    <div class="group relative rounded-3xl overflow-hidden shadow-card aspect-[4/3] bg-forestDark">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/14532D/FFFFFF?text=Banana+Leaf+Meals';"
+                             alt="South Indian Banana Leaf Meals" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-saffronBright">Lunch Feast</span>
+                            <h3 class="font-heading font-bold text-lg">Banana Leaf Veg Meals</h3>
+                            <p class="text-xs text-gray-200">Wholesome full meal parcel ideal for families &amp; bulk events.</p>
+                        </div>
+                    </div>
+
+                    <!-- Specialty 5 -->
+                    <div class="group relative rounded-3xl overflow-hidden shadow-card aspect-[4/3] bg-forestDark">
+                        <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/7C2D12/F59E0B?text=Crispy+Medu+Vada';"
+                             alt="Crispy Medu Vada" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-saffronBright">Crispy Snack</span>
+                            <h3 class="font-heading font-bold text-lg">Golden Medu Vada</h3>
+                            <p class="text-xs text-gray-200">Crunchy outside, pillowy inside—fried fresh every batch.</p>
+                        </div>
+                    </div>
+
+                    <!-- Specialty 6 -->
+                    <div class="group relative rounded-3xl overflow-hidden shadow-card aspect-[4/3] bg-forestDark">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/7C2D12/FEF3C7?text=Degree+Filter+Coffee';"
+                             alt="South Indian Filter Coffee" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-saffronBright">Authentic Brew</span>
+                            <h3 class="font-heading font-bold text-lg">Degree Filter Coffee</h3>
+                            <p class="text-xs text-gray-200">Rich brass-davara decoction with frothy farm-fresh milk.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CUSTOMER PORTAL VIEW -->
+        <section id="viewCustomer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28">
+            <!-- Customer Greeting & Sub-Navigation -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 class="font-heading font-bold text-lg sm:text-xl text-charcoal">Welcome, <span id="custBannerName">Customer</span></h2>
+                        <span id="custBannerId" class="px-2.5 py-0.5 rounded-full bg-forestLight text-forest font-bold text-xs border border-green-200">ID: SM-1001</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-0.5">Choose instant Takeaway or schedule a Bulk/Future order below.</p>
+                </div>
+                <div class="flex items-center gap-2 bg-cream p-1 rounded-full border border-amber-200 self-start sm:self-auto">
+                    <button id="custTabMenu" onclick="switchCustomerTab('menu')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-white shadow-sm transition">
+                        Order Menu
+                    </button>
+                    <button id="custTabOrders" onclick="switchCustomerTab('orders')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-600 hover:text-charcoal transition flex items-center gap-1.5">
+                        My Orders
+                        <span id="custOrdersCountBadge" class="hidden px-1.5 py-0.5 rounded-full bg-saffron text-charcoal text-[10px] font-extrabold">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Customer Tab: MENU -->
+            <div id="customerMenuPane">
+                <!-- Order Mode Switcher Card -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-sm mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex gap-2">
+                            <button id="modeTakeawayBtn" onclick="setOrderMode('takeaway')" class="flex-1 md:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-forest text-white shadow transition">
+                                🛍️ Takeaway (Same Day)
+                            </button>
+                            <button id="modeBulkBtn" onclick="setOrderMode('bulk')" class="flex-1 md:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-gray-100 text-gray-700 hover:bg-amber-100 transition">
+                                🍱 Online / Bulk Booking
+                            </button>
+                        </div>
+                        <div class="text-xs text-gray-600 flex items-center gap-2">
+                            <span class="badge-veg"></span>
+                            <span>Freshly prepared pure vegetarian dishes</span>
+                        </div>
+                    </div>
+
+                    <!-- Mode-Specific Schedule Details -->
+                    <div id="takeawayScheduleBox" class="mt-4 pt-4 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Preferred Pickup Time (Any Time)</label>
+                            <input type="time" id="takeawayTime" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 mb-1">Cooking Note (Optional)</label>
+                            <input type="text" id="takeawayNote" placeholder="e.g., Less spicy, extra sambar packet"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div id="bulkScheduleBox" class="hidden mt-4 pt-4 border-t border-amber-200 bg-saffronLight/30 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 p-4 sm:p-5 rounded-b-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal mb-1">Event / Future Date</label>
+                            <input type="date" id="bulkDate" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white focus:border-forest outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal mb-1">Pickup / Ready Time</label>
+                            <input type="time" id="bulkTime" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white focus:border-forest outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal mb-1">Estimated Guests</label>
+                            <input type="number" id="bulkGuests" min="10" placeholder="e.g., 50"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white focus:border-forest outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal mb-1">Special Instructions</label>
+                            <input type="text" id="bulkNote" placeholder="Banana leaf pack, steel carrier..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white focus:border-forest outline-none text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-5">
+                    <button onclick="setMenuCategory('All')" data-cat="All" class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-forest text-white shadow-sm transition">All Items</button>
+                    <button onclick="setMenuCategory('Tiffin & Breakfast')" data-cat="Tiffin & Breakfast" class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700 hover:border-forest transition">Tiffin &amp; Breakfast</button>
+                    <button onclick="setMenuCategory('Meals & Rice')" data-cat="Meals & Rice" class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700 hover:border-forest transition">Meals &amp; Rice</button>
+                    <button onclick="setMenuCategory('Beverages & Extras')" data-cat="Beverages & Extras" class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700 hover:border-forest transition">Beverages &amp; Extras</button>
+                </div>
+
+                <!-- Menu Grid -->
+                <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+            </div>
+
+            <!-- Customer Tab: MY ORDERS -->
+            <div id="customerOrdersPane" class="hidden space-y-4">
+                <div id="myOrdersContainer" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- 3. ADMIN DASHBOARD VIEW -->
+        <section id="viewAdmin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+            <!-- Admin KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6">
+                <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+                    <div class="text-xs font-semibold text-gray-500">Total Orders</div>
+                    <div id="kpiTotal" class="font-heading font-extrabold text-2xl sm:text-3xl text-charcoal mt-1">0</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+                    <div class="text-xs font-semibold text-amber-700">Pending / Preparing</div>
+                    <div id="kpiPending" class="font-heading font-extrabold text-2xl sm:text-3xl text-saffron mt-1">0</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-green-200 shadow-sm">
+                    <div class="text-xs font-semibold text-forest">Packed &amp; Ready</div>
+                    <div id="kpiReady" class="font-heading font-extrabold text-2xl sm:text-3xl text-forest mt-1">0</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-purple-200 shadow-sm">
+                    <div class="text-xs font-semibold text-purple-700">Bulk Bookings</div>
+                    <div id="kpiBulk" class="font-heading font-extrabold text-2xl sm:text-3xl text-purple-700 mt-1">0</div>
+                </div>
+                <div class="col-span-2 lg:col-span-1 bg-forest text-white rounded-2xl p-4 shadow-sm">
+                    <div class="text-xs font-semibold text-green-100">Today's Revenue</div>
+                    <div id="kpiRevenue" class="font-heading font-extrabold text-2xl sm:text-3xl text-saffronLight mt-1">₹0</div>
+                </div>
+            </div>
+
+            <!-- Admin Main Sub-Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2 bg-white p-1.5 rounded-full border border-amber-200 shadow-sm">
+                    <button id="adminTabOrdersBtn" onclick="switchAdminSection('orders')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-white transition">Orders Queue</button>
+                    <button id="adminTabStockBtn" onclick="switchAdminSection('stock')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-600 hover:text-charcoal transition">Menu Stock</button>
+                </div>
+
+                <!-- Order Filter Pills -->
+                <div id="adminOrderFilters" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                    <button onclick="setAdminFilter('all')" data-af="all" class="af-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-charcoal text-white">All Orders</button>
+                    <button onclick="setAdminFilter('takeaway')" data-af="takeaway" class="af-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700">Takeaway</button>
+                    <button onclick="setAdminFilter('bulk')" data-af="bulk" class="af-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700">Bulk / Future</button>
+                    <button onclick="setAdminFilter('ready')" data-af="ready" class="af-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700">Ready</button>
+                </div>
+            </div>
+
+            <!-- Orders List -->
+            <div id="adminOrdersPane" class="space-y-4"></div>
+
+            <!-- Menu Stock Management -->
+            <div id="adminStockPane" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+    </main>
+
+    <!-- ==================== STICKY BOTTOM CART BAR (Customer Only) ==================== -->
+    <div id="stickyCartBar" class="hidden fixed bottom-0 inset-x-0 z-30 p-3 sm:p-4 pointer-events-none">
+        <div class="max-w-3xl mx-auto pointer-events-auto">
+            <button onclick="openCartDrawer()" class="w-full bg-forest hover:bg-forestDark text-white rounded-2xl px-5 py-3.5 shadow-2xl border border-saffron/40 flex items-center justify-between transition">
+                <div class="flex items-center gap-3">
+                    <span id="barCartCount" class="px-2.5 py-1 rounded-lg bg-saffron text-charcoal font-extrabold text-xs">0 items</span>
+                    <span id="barCartTotal" class="font-heading font-bold text-base sm:text-lg">₹0</span>
+                </div>
+                <span class="font-heading font-bold text-xs sm:text-sm flex items-center gap-1">
+                    Review &amp; Checkout
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== CART & CHECKOUT DRAWER ==================== -->
+    <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="px-5 py-4 bg-forest text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-heading font-bold text-lg">Your Order Cart</h3>
+                    <p id="cartModeLabel" class="text-[11px] text-amber-200 font-semibold uppercase tracking-wide">Takeaway Order</p>
+                </div>
+                <button onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-white/15 text-xl leading-none" aria-label="Close cart">&times;</button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto custom-scroll p-5 space-y-5">
+                <div id="cartItemsList" class="space-y-3"></div>
+
+                <!-- Checkout Payment Section -->
+                <div id="checkoutPaymentSection" class="hidden pt-4 border-t border-gray-200 space-y-4">
+                    <h4 class="font-heading font-bold text-sm text-charcoal">Select Payment Method</h4>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="UPI" checked onchange="togglePaymentDetails('UPI')" class="peer hidden">
+                            <div class="text-center py-2.5 px-2 rounded-xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-forestLight text-xs font-bold transition">UPI</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="Online" onchange="togglePaymentDetails('Online')" class="peer hidden">
+                            <div class="text-center py-2.5 px-2 rounded-xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-forestLight text-xs font-bold transition">Online</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="paymentMethod" value="Cash" onchange="togglePaymentDetails('Cash')" class="peer hidden">
+                            <div class="text-center py-2.5 px-2 rounded-xl border-2 border-gray-200 peer-checked:border-forest peer-checked:bg-forestLight text-xs font-bold transition">Cash</div>
+                        </label>
+                    </div>
+
+                    <!-- UPI Mock Box -->
+                    <div id="payBoxUPI" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2.5">
+                        <div class="flex items-center gap-3">
+                            <!-- Clean inline mock QR SVG -->
+                            <svg viewBox="0 0 64 64" class="w-14 h-14 bg-white p-1 rounded-lg border border-amber-300 flex-shrink-0">
+                                <rect x="4" y="4" width="20" height="20" fill="#1B5E20"/><rect x="8" y="8" width="12" height="12" fill="#fff"/><rect x="11" y="11" width="6" height="6" fill="#1B5E20"/>
+                                <rect x="40" y="4" width="20" height="20" fill="#1B5E20"/><rect x="44" y="8" width="12" height="12" fill="#fff"/><rect x="47" y="11" width="6" height="6" fill="#1B5E20"/>
+                                <rect x="4" y="40" width="20" height="20" fill="#1B5E20"/><rect x="8" y="44" width="12" height="12" fill="#fff"/><rect x="11" y="47" width="6" height="6" fill="#1B5E20"/>
+                                <rect x="30" y="30" width="8" height="8" fill="#E6A100"/><rect x="42" y="30" width="6" height="6" fill="#1B5E20"/><rect x="30" y="44" width="10" height="6" fill="#1B5E20"/><rect x="48" y="46" width="12" height="12" fill="#1B5E20"/>
+                            </svg>
+                            <div class="text-xs">
+                                <div class="font-bold text-charcoal">UPI ID: saravanamess@upi</div>
+                                <div class="text-gray-600">Scan or pay via GPay / PhonePe / Paytm</div>
+                            </div>
+                        </div>
+                        <input type="text" id="upiRefInput" placeholder="Enter UPI Ref / UTR (Optional for demo)"
+                            class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs outline-none focus:border-forest">
+                    </div>
+
+                    <!-- Online Mock Box -->
+                    <div id="payBoxOnline" class="hidden p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
+                        <strong>Card / Net Banking (Demo):</strong> Clicking Place Order simulates a verified online payment receipt.
+                    </div>
+
+                    <!-- Cash Box -->
+                    <div id="payBoxCash" class="hidden p-3.5 rounded-xl bg-green-50 border border-green-200 text-xs text-forest">
+                        <strong>Cash on Pickup:</strong> Pay directly at the Saravana Mess counter when your order is ready.
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 border-t border-gray-200 bg-cream space-y-3">
+                <div class="flex items-center justify-between text-sm font-semibold text-gray-700">
+                    <span>Grand Total</span>
+                    <span id="drawerTotalAmount" class="font-heading font-extrabold text-xl text-forest">₹0</span>
+                </div>
+                <button id="placeOrderBtn" onclick="placeOrder()" class="w-full py-3.5 rounded-xl bg-forest hover:bg-forestDark text-white font-heading font-bold text-sm shadow-lg transition">
+                    Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toastContainer" class="fixed top-20 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ==================== APPS SCRIPT SETTINGS & SYNC LOG DRAWER (Admin) ==================== -->
+    <div id="appsScriptBackdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="px-5 py-4 bg-forestDark text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-heading font-bold text-lg">Apps Script Background Sync</h3>
+                    <p class="text-[11px] text-amber-200 font-semibold">Auto-record Users, Orders &amp; Status Updates</p>
+                </div>
+                <button onclick="closeAppsScriptDrawer()" class="p-2 rounded-full hover:bg-white/15 text-xl leading-none" aria-label="Close drawer">&times;</button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto custom-scroll p-5 space-y-5">
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-maroon space-y-1">
+                    <div class="font-bold">How Background Recording Works:</div>
+                    <p>Paste your deployed Google Apps Script Web App URL below. Every <strong>SIGNUP</strong>, <strong>NEW_ORDER</strong>, and <strong>STATUS_UPDATE</strong> is silently sent in the background using <code>text/plain</code> POST to avoid CORS errors.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-charcoal">Deployed Web App URL</label>
+                    <input type="url" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-forest focus:ring-2 focus:ring-forest/20 outline-none text-xs">
+                    <div class="flex gap-2">
+                        <button onclick="saveAppsScriptUrl()" class="flex-1 py-2.5 rounded-xl bg-forest hover:bg-forestDark text-white font-bold text-xs transition">
+                            Save URL
+                        </button>
+                        <button onclick="testAppsScriptConnection()" class="flex-1 py-2.5 rounded-xl bg-saffron hover:bg-amber-600 text-white font-bold text-xs transition">
+                            Test Sync
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-200">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-heading font-bold text-sm text-charcoal">Recent Background Sync Logs</h4>
+                        <button onclick="clearSyncLogs()" class="text-[11px] font-semibold text-red-600 hover:underline">Clear Logs</button>
+                    </div>
+                    <div id="syncLogsList" class="space-y-2">
+                        <div class="text-xs text-gray-500 text-center py-6">No sync events recorded yet.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forestDark text-green-100 py-5 px-4 text-center text-xs border-t-4 border-saffron">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span class="font-heading font-bold text-white">Saravana Mess — Pure South Indian Veg</span>
+            <span>Takeaway &amp; Bulk Catering Orders &bull; Real-Time Pack &amp; Ready Alerts</span>
+        </div>
+    </footer>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           STORAGE KEYS, DEFAULT MENU & GLOBAL STATE
+           ========================================================================= */
+        const KEYS = {
+            USERS: 'sm_users_v1',
+            SESSION: 'sm_session_v1',
+            MENU: 'sm_menu_v1',
+            CARTS: 'sm_carts_v1',
+            ORDERS: 'sm_orders_v1',
+            NOTIFS: 'sm_notifs_v1',
+            SCRIPT_URL: 'sm_apps_script_url_v1',
+            SYNC_LOGS: 'sm_sync_logs_v1'
+        };
+
+        const DEFAULT_MENU = [
+            { id: 'idli', name: 'Soft Idli (2 pcs)', category: 'Tiffin & Breakfast', price: 40, prepTime: '5 min', icon: '🍚', inStock: true, desc: 'Fluffy steamed rice cakes served with hot vegetable sambar & coconut chutney.', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=85' },
+            { id: 'ghee_dosa', name: 'Ghee Roast Dosa', category: 'Tiffin & Breakfast', price: 90, prepTime: '10 min', icon: '🥞', inStock: true, desc: 'Golden, crispy crepe roasted in pure cow ghee with 3 chutneys & sambar.', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=85' },
+            { id: 'mini_tiffin', name: 'Saravana Mini Tiffin', category: 'Tiffin & Breakfast', price: 140, prepTime: '12 min', icon: '🍱', inStock: true, desc: 'Idli, Pongal, Mini Dosa, Medu Vada & Kesari combo.', image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=85' },
+            { id: 'poori', name: 'Poori Masala (3 pcs)', category: 'Tiffin & Breakfast', price: 75, prepTime: '10 min', icon: '🫓', inStock: true, desc: 'Puffed whole-wheat pooris paired with classic potato onion masala.', image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=800&q=85' },
+            { id: 'veg_meals', name: 'Banana Leaf Veg Meals', category: 'Meals & Rice', price: 130, prepTime: '10 min', icon: '🍃', inStock: true, desc: 'Full South Indian meal parcel with rice, sambar, rasam, kootu, poriyal & curd.', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=85' },
+            { id: 'sambar_rice', name: 'Sambar Sadham', category: 'Meals & Rice', price: 80, prepTime: '8 min', icon: '🍲', inStock: true, desc: 'Comforting ghee-topped lentil rice served with crisp appalam.', image: 'https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?auto=format&fit=crop&w=800&q=85' },
+            { id: 'medu_vada', name: 'Crispy Medu Vada (2 pcs)', category: 'Beverages & Extras', price: 45, prepTime: '6 min', icon: '🍩', inStock: true, desc: 'Golden, crunchy urad dal fritters with ginger & pepper.', image: 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=85' },
+            { id: 'filter_coffee', name: 'Degree Filter Coffee', category: 'Beverages & Extras', price: 35, prepTime: '5 min', icon: '☕', inStock: true, desc: 'Authentic brass-davara decoction with frothy farm-fresh milk.', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85' }
+        ];
+
+        let currentOrderMode = 'takeaway';
+        let currentMenuCategory = 'All';
+        let currentAdminFilter = 'all';
+        let lastSeenNotifCount = 0;
+
+        function getJSON(key, fallback = []) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function setJSON(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+
+        function initStorage() {
+            if (!localStorage.getItem(KEYS.USERS)) {
+                setJSON(KEYS.USERS, [
+                    { userId: 'SM-1001', name: 'Arun Kumar', mobile: '9876543210', password: '1234', createdAt: new Date().toISOString() }
+                ]);
+            }
+            if (!localStorage.getItem(KEYS.MENU)) {
+                setJSON(KEYS.MENU, DEFAULT_MENU);
+            } else {
+                // Backfill missing images for any older cached menu items in localStorage
+                const savedMenu = getJSON(KEYS.MENU, DEFAULT_MENU);
+                let updated = false;
+                const patchedMenu = savedMenu.map(item => {
+                    if (!item.image) {
+                        const matchedImg = getMenuItemImage(item);
+                        if (matchedImg) {
+                            updated = true;
+                            return { ...item, image: matchedImg };
+                        }
+                    }
+                    return item;
+                });
+                if (updated) setJSON(KEYS.MENU, patchedMenu);
+            }
+            if (!localStorage.getItem(KEYS.ORDERS)) setJSON(KEYS.ORDERS, []);
+            if (!localStorage.getItem(KEYS.NOTIFS)) setJSON(KEYS.NOTIFS, []);
+            if (!localStorage.getItem(KEYS.CARTS)) setJSON(KEYS.CARTS, {});
+            if (!localStorage.getItem(KEYS.SYNC_LOGS)) setJSON(KEYS.SYNC_LOGS, []);
+        }
+
+        // Reliable image lookup for both default and older cached menu items
+        function getMenuItemImage(item) {
+            if (item && item.image && item.image.startsWith('http')) return item.image;
+            const n = ((item && item.name) || '').toLowerCase();
+            if (n.includes('idli')) return 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('dosa')) return 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('tiffin')) return 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('poori')) return 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('meal')) return 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('sambar')) return 'https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('curd rice')) return 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('lemon rice')) return 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('biryani')) return 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('vada')) return 'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('coffee')) return 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85';
+            if (n.includes('tea')) return 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=85';
+            return '';
+        }
+
+        /* =========================================================================
+           SOUND CHIME & PERSISTENT VOLUME CONTROLS (Web Audio API)
+           ========================================================================= */
+        const VOL_KEY = 'sm_alert_volume_v1';
+        const MUTE_KEY = 'sm_alert_muted_v1';
+
+        function getAlertVolume() {
+            const saved = localStorage.getItem(VOL_KEY);
+            return saved !== null ? Number(saved) : 75;
+        }
+
+        function isAlertMuted() {
+            return localStorage.getItem(MUTE_KEY) === 'true';
+        }
+
+        function syncVolumeControlsUI() {
+            const vol = getAlertVolume();
+            const muted = isAlertMuted();
+            document.querySelectorAll('.vol-range-input').forEach(el => el.value = muted ? 0 : vol);
+            document.querySelectorAll('.vol-percent-label').forEach(el => el.textContent = muted ? '0%' : `${vol}%`);
+            document.querySelectorAll('.vol-icon-on').forEach(el => el.classList.toggle('hidden', muted || vol === 0));
+            document.querySelectorAll('.vol-icon-off').forEach(el => el.classList.toggle('hidden', !muted && vol > 0));
+        }
+
+        function setAlertVolume(val) {
+            const num = Math.max(0, Math.min(100, Number(val)));
+            localStorage.setItem(VOL_KEY, String(num));
+            localStorage.setItem(MUTE_KEY, num === 0 ? 'true' : 'false');
+            syncVolumeControlsUI();
+        }
+
+        function toggleMute() {
+            const next = !isAlertMuted();
+            localStorage.setItem(MUTE_KEY, String(next));
+            if (!next && getAlertVolume() === 0) {
+                localStorage.setItem(VOL_KEY, '75');
+            }
+            syncVolumeControlsUI();
+        }
+
+        function testAlertChime() {
+            if (isAlertMuted() || getAlertVolume() === 0) {
+                showToast('Sound Muted', 'Unmute or increase the volume slider to hear the order-ready chime.', 'warning');
+                return;
+            }
+            playReadyChime();
+            showToast('Chime Preview', `Playing order-ready alert at ${getAlertVolume()}% volume.`, 'info');
+        }
+
+        function playReadyChime() {
+            try {
+                if (isAlertMuted()) return;
+                const vol = getAlertVolume();
+                if (vol <= 0) return;
+                const gainLevel = Math.max(0.01, (vol / 100) * 0.22);
+
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const notes = [587.33, 880]; // D5 -> A5 gentle chime
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(gainLevel, ctx.currentTime + i * 0.16);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.16);
+                    osc.stop(ctx.currentTime + i * 0.16 + 0.36);
+                });
+            } catch (e) {
+                // Browser autoplay policies may block sound before user interaction
+            }
+        }
+
+        /* =========================================================================
+           TOAST HELPER (No alert()/confirm())
+           ========================================================================= */
+        function showToast(title, message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'bg-forest text-white border-saffron',
+                warning: 'bg-amber-600 text-white border-amber-200',
+                error: 'bg-red-700 text-white border-red-300',
+                info: 'bg-charcoal text-white border-saffron'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto p-4 rounded-2xl shadow-2xl border-l-4 ${colors[type] || colors.info} transition-all duration-300`;
+            el.innerHTML = `<div class="font-heading font-bold text-sm">${title}</div><div class="text-xs opacity-90 mt-0.5">${message}</div>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 4500);
+        }
+
+        /* =========================================================================
+           AUTH & ROLE SWITCHING
+           ========================================================================= */
+        function setLandingAuthRole(role) {
+            const isCust = role === 'customer';
+            document.getElementById('landingCustomerPanel').classList.toggle('hidden', !isCust);
+            document.getElementById('landingAdminPanel').classList.toggle('hidden', isCust);
+            document.getElementById('landingTabCustomer').className = isCust
+                ? 'py-2.5 rounded-2xl text-sm font-bold bg-forest text-white shadow-sm transition'
+                : 'py-2.5 rounded-2xl text-sm font-bold text-gray-600 hover:text-charcoal transition';
+            document.getElementById('landingTabAdmin').className = !isCust
+                ? 'py-2.5 rounded-2xl text-sm font-bold bg-charcoal text-white shadow-sm transition'
+                : 'py-2.5 rounded-2xl text-sm font-bold text-gray-600 hover:text-charcoal transition';
+        }
+
+        function setCustomerAuthMode(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('customerLoginForm').classList.toggle('hidden', !isLogin);
+            document.getElementById('customerSignupForm').classList.toggle('hidden', isLogin);
+            document.getElementById('custModeLoginBtn').className = isLogin
+                ? 'font-heading font-bold text-sm text-forest border-b-2 border-forest pb-1'
+                : 'font-heading font-bold text-sm text-gray-400 hover:text-charcoal pb-1';
+            document.getElementById('custModeSignupBtn').className = !isLogin
+                ? 'font-heading font-bold text-sm text-forest border-b-2 border-forest pb-1'
+                : 'font-heading font-bold text-sm text-gray-400 hover:text-charcoal pb-1';
+        }
+
+        function openAuthModal(role) {
+            setLandingAuthRole(role);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function quickDemoCustomer() {
+            setCustomerAuthMode('login');
+            document.getElementById('loginMobile').value = '9876543210';
+            document.getElementById('loginPassword').value = '1234';
+        }
+
+        function quickDemoAdmin() {
+            document.getElementById('adminIdInput').value = 'admin';
+            document.getElementById('adminPinInput').value = '1234';
+        }
+
+        // Customer Sign Up -> Unique User ID (SM-1001, SM-1002...)
+        document.getElementById('customerSignupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value.trim();
+            const mobile = document.getElementById('signupMobile').value.trim();
+            const password = document.getElementById('signupPassword').value;
+
+            const users = getJSON(KEYS.USERS);
+            if (users.find(u => u.mobile === mobile)) {
+                showToast('Already Registered', 'This mobile number already exists. Please login instead.', 'warning');
+                setCustomerAuthMode('login');
+                document.getElementById('loginMobile').value = mobile;
+                return;
+            }
+
+            const newUserId = `SM-${1001 + users.length}`;
+            const newUser = { userId: newUserId, name, mobile, password, createdAt: new Date().toISOString() };
+            users.push(newUser);
+            setJSON(KEYS.USERS, users);
+            setJSON(KEYS.SESSION, { role: 'customer', userId: newUserId, name, mobile });
+
+            // Background sync SIGNUP event to Google Sheets
+            bgSyncToSheet('SIGNUP', { userId: newUserId, name, mobile });
+
+            showToast('Welcome to Saravana Mess!', `Account created! Your unique ID is ${newUserId}.`, 'success');
+            requestBrowserNotifPermission();
+            renderApp();
+        });
+
+        // Customer Login
+        document.getElementById('customerLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const mobile = document.getElementById('loginMobile').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const users = getJSON(KEYS.USERS);
+            const found = users.find(u => u.mobile === mobile && u.password === password);
+            if (!found) {
+                showToast('Invalid Login', 'Incorrect mobile number or password.', 'error');
+                return;
+            }
+            setJSON(KEYS.SESSION, { role: 'customer', userId: found.userId, name: found.name, mobile: found.mobile });
+            showToast('Signed In', `Welcome back, ${found.name} (${found.userId})`, 'success');
+            requestBrowserNotifPermission();
+            renderApp();
+        });
+
+        // Admin Login
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('adminIdInput').value.trim();
+            const pin = document.getElementById('adminPinInput').value;
+            if (id === 'admin' && pin === '1234') {
+                setJSON(KEYS.SESSION, { role: 'admin', name: 'Kitchen Admin' });
+                showToast('Admin Logged In', 'You can now manage takeaway & bulk orders.', 'success');
+                renderApp();
+            } else {
+                showToast('Access Denied', 'Use demo credentials: admin / 1234', 'error');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem(KEYS.SESSION);
+            document.getElementById('liveReadyBanner').classList.add('hidden');
+            document.getElementById('notifDropdown').classList.add('hidden');
+            renderApp();
+        }
+
+        function handleLogoClick() {
+            const session = getJSON(KEYS.SESSION, null);
+            if (session && session.role === 'customer') switchCustomerTab('menu');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function requestBrowserNotifPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission().catch(() => {});
+            }
+        }
+
+        /* =========================================================================
+           MAIN RENDER CONTROLLER
+           ========================================================================= */
+        function renderApp() {
+            const session = getJSON(KEYS.SESSION, null);
+            const vLanding = document.getElementById('viewLanding');
+            const vCustomer = document.getElementById('viewCustomer');
+            const vAdmin = document.getElementById('viewAdmin');
+            const hGuest = document.getElementById('headerGuestActions');
+            const hCust = document.getElementById('headerCustomerActions');
+            const hAdmin = document.getElementById('headerAdminActions');
+            const cartBar = document.getElementById('stickyCartBar');
+
+            if (!session) {
+                vLanding.classList.remove('hidden');
+                vCustomer.classList.add('hidden');
+                vAdmin.classList.add('hidden');
+                hGuest.classList.remove('hidden');
+                hCust.classList.add('hidden');
+                hAdmin.classList.add('hidden');
+                cartBar.classList.add('hidden');
+                return;
+            }
+
+            if (session.role === 'customer') {
+                vLanding.classList.add('hidden');
+                vCustomer.classList.remove('hidden');
+                vAdmin.classList.add('hidden');
+                hGuest.classList.add('hidden');
+                hCust.classList.remove('hidden');
+                hCust.classList.add('flex');
+                hAdmin.classList.add('hidden');
+
+                document.getElementById('headerCustomerName').textContent = session.name;
+                document.getElementById('headerCustomerId').textContent = session.userId;
+                document.getElementById('custBannerName').textContent = session.name;
+                document.getElementById('custBannerId').textContent = `ID: ${session.userId}`;
+
+                setDefaultDateTimes();
+                renderMenu();
+                updateCartUI();
+                renderCustomerOrders();
+                syncNotifications(false);
+            } else if (session.role === 'admin') {
+                vLanding.classList.add('hidden');
+                vCustomer.classList.add('hidden');
+                vAdmin.classList.remove('hidden');
+                hGuest.classList.add('hidden');
+                hCust.classList.add('hidden');
+                hAdmin.classList.remove('hidden');
+                hAdmin.classList.add('flex');
+                cartBar.classList.add('hidden');
+
+                updateSyncDot();
+                renderAdminDashboard();
+            }
+        }
+
+        function setDefaultDateTimes() {
+            const now = new Date();
+            const future = new Date(now.getTime() + 30 * 60000);
+            const hh = String(future.getHours()).padStart(2, '0');
+            const mm = String(future.getMinutes()).padStart(2, '0');
+            if (!document.getElementById('takeawayTime').value) {
+                document.getElementById('takeawayTime').value = `${hh}:${mm}`;
+            }
+            if (!document.getElementById('bulkDate').value) {
+                const tmrw = new Date(now.getTime() + 86400000).toISOString().split('T')[0];
+                document.getElementById('bulkDate').value = tmrw;
+            }
+            if (!document.getElementById('bulkTime').value) {
+                document.getElementById('bulkTime').value = '12:30';
+            }
+        }
+
+        /* =========================================================================
+           CUSTOMER PORTAL — MENU & CART
+           ========================================================================= */
+        function switchCustomerTab(tab) {
+            const isMenu = tab === 'menu';
+            document.getElementById('customerMenuPane').classList.toggle('hidden', !isMenu);
+            document.getElementById('customerOrdersPane').classList.toggle('hidden', isMenu);
+            document.getElementById('custTabMenu').className = isMenu
+                ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-white shadow-sm transition'
+                : 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-600 hover:text-charcoal transition';
+            document.getElementById('custTabOrders').className = !isMenu
+                ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-white shadow-sm transition flex items-center gap-1.5'
+                : 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-600 hover:text-charcoal transition flex items-center gap-1.5';
+            if (!isMenu) renderCustomerOrders();
+        }
+
+        function setOrderMode(mode) {
+            currentOrderMode = mode;
+            const isTake = mode === 'takeaway';
+            document.getElementById('takeawayScheduleBox').classList.toggle('hidden', !isTake);
+            document.getElementById('bulkScheduleBox').classList.toggle('hidden', isTake);
+            document.getElementById('modeTakeawayBtn').className = isTake
+                ? 'flex-1 md:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-forest text-white shadow transition'
+                : 'flex-1 md:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-gray-100 text-gray-700 hover:bg-amber-100 transition';
+            document.getElementById('modeBulkBtn').className = !isTake
+                ? 'flex-1 md:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-saffron text-charcoal shadow transition'
+                : 'flex-1 md:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm bg-gray-100 text-gray-700 hover:bg-amber-100 transition';
+            document.getElementById('cartModeLabel').textContent = isTake ? 'Takeaway Order' : 'Online / Bulk Booking';
+        }
+
+        function setMenuCategory(cat) {
+            currentMenuCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? 'cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-forest text-white shadow-sm transition'
+                    : 'cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700 hover:border-forest transition';
+            });
+            renderMenu();
+        }
+
+        function getUserCart() {
+            const session = getJSON(KEYS.SESSION, null);
+            if (!session || !session.userId) return {};
+            const allCarts = getJSON(KEYS.CARTS, {});
+            return allCarts[session.userId] || {};
+        }
+
+        function saveUserCart(cart) {
+            const session = getJSON(KEYS.SESSION, null);
+            if (!session || !session.userId) return;
+            const allCarts = getJSON(KEYS.CARTS, {});
+            allCarts[session.userId] = cart;
+            setJSON(KEYS.CARTS, allCarts);
+            updateCartUI();
+            renderMenu();
+        }
+
+        function changeQty(itemId, delta) {
+            const menu = getJSON(KEYS.MENU, DEFAULT_MENU);
+            const item = menu.find(i => i.id === itemId);
+            if (!item || !item.inStock) return;
+            const cart = getUserCart();
+            const next = (cart[itemId] || 0) + delta;
+            if (next <= 0) delete cart[itemId];
+            else cart[itemId] = next;
+            saveUserCart(cart);
+        }
+
+        function renderMenu() {
+            const menu = getJSON(KEYS.MENU, DEFAULT_MENU);
+            const cart = getUserCart();
+            const grid = document.getElementById('menuGrid');
+            const filtered = currentMenuCategory === 'All'
+                ? menu
+                : menu.filter(m => m.category === currentMenuCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
+                const fallbackUrl = `https://placehold.co/600x400/14532D/F59E0B?text=${encodeURIComponent(item.name)}`;
+                const imgUrl = getMenuItemImage(item) || fallbackUrl;
+                const actionHtml = !item.inStock
+                    ? `<span class="qty-control-slot justify-center bg-gray-100 text-gray-400 text-xs font-bold border border-gray-200">Out of Stock</span>`
+                    : qty === 0
+                        ? `<button onclick="changeQty('${item.id}', 1)" class="qty-control-slot btn-press justify-center border-2 border-forest text-forest hover:bg-forest hover:text-white font-bold text-xs shadow-sm">+ ADD</button>`
+                        : `<div class="qty-control-slot bg-forest text-white shadow-md border border-forestDark">
+                             <button onclick="changeQty('${item.id}', -1)" class="qty-stepper-btn hover:bg-forestDark text-amber-200" aria-label="Decrease quantity">−</button>
+                             <span class="px-1 text-xs font-extrabold tabular-nums text-white">${qty}</span>
+                             <button onclick="changeQty('${item.id}', 1)" class="qty-stepper-btn hover:bg-forestDark text-amber-200" aria-label="Increase quantity">+</button>
+                           </div>`;
+
+                return `
+                    <div class="group bg-white rounded-2xl overflow-hidden border border-amber-100 shadow-card flex flex-col justify-between ${!item.inStock ? 'opacity-60' : ''}">
+                        <div class="relative aspect-[16/10] bg-amber-50 overflow-hidden">
+                            <img src="${imgUrl}"
+                                 onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                                 alt="${item.name}"
+                                 class="w-full h-full object-cover img-zoom">
+                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 bg-white/95 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm">
+                                <span class="badge-veg" style="width:12px;height:12px;"></span>
+                                <span class="text-[10px] font-bold text-forest uppercase">${item.prepTime || '10 min'}</span>
+                            </div>
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow justify-between">
+                            <div>
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-saffron">${item.category}</div>
+                                <h3 class="font-heading font-bold text-charcoal text-sm sm:text-base mt-0.5">${item.name}</h3>
+                                <p class="text-xs text-gray-500 line-clamp-2 mt-1">${item.desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
+                                <span class="font-heading font-extrabold text-forest text-lg">₹${item.price}</span>
+                                ${actionHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateCartUI() {
+            const cart = getUserCart();
+            const menu = getJSON(KEYS.MENU, DEFAULT_MENU);
+            let count = 0;
+            let total = 0;
+
+            const itemsHtml = Object.entries(cart).map(([id, qty]) => {
+                const item = menu.find(m => m.id === id);
+                if (!item) return '';
+                count += qty;
+                total += item.price * qty;
+                return `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cream border border-amber-100">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-charcoal truncate">${item.name}</div>
+                            <div class="text-xs text-forest font-semibold">₹${item.price} &times; ${qty} = ₹${item.price * qty}</div>
+                        </div>
+                        <div class="qty-control-slot bg-forest text-white shadow-sm flex-shrink-0">
+                            <button onclick="changeQty('${item.id}', -1)" class="qty-stepper-btn hover:bg-forestDark text-amber-200" aria-label="Decrease">−</button>
+                            <span class="px-1 text-xs font-extrabold tabular-nums">${qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="qty-stepper-btn hover:bg-forestDark text-amber-200" aria-label="Increase">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('headerCartCount').textContent = count;
+            document.getElementById('barCartCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+            document.getElementById('barCartTotal').textContent = `₹${total}`;
+            document.getElementById('drawerTotalAmount').textContent = `₹${total}`;
+            document.getElementById('stickyCartBar').classList.toggle('hidden', count === 0);
+
+            const listEl = document.getElementById('cartItemsList');
+            const paySec = document.getElementById('checkoutPaymentSection');
+            const placeBtn = document.getElementById('placeOrderBtn');
+
+            if (count === 0) {
+                listEl.innerHTML = `<div class="text-center py-10 text-sm text-gray-500">Your cart is empty. Add delicious pure veg dishes to begin!</div>`;
+                paySec.classList.add('hidden');
+                placeBtn.disabled = true;
+                placeBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                listEl.innerHTML = itemsHtml;
+                paySec.classList.remove('hidden');
+                placeBtn.disabled = false;
+                placeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function openCartDrawer() {
+            updateCartUI();
+            document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+        }
+
+        function togglePaymentDetails(method) {
+            document.getElementById('payBoxUPI').classList.toggle('hidden', method !== 'UPI');
+            document.getElementById('payBoxOnline').classList.toggle('hidden', method !== 'Online');
+            document.getElementById('payBoxCash').classList.toggle('hidden', method !== 'Cash');
+        }
+
+        function placeOrder() {
+            const session = getJSON(KEYS.SESSION, null);
+            if (!session || session.role !== 'customer') return;
+            const cart = getUserCart();
+            const menu = getJSON(KEYS.MENU, DEFAULT_MENU);
+            const entries = Object.entries(cart);
+            if (entries.length === 0) return;
+
+            const items = entries.map(([id, qty]) => {
+                const m = menu.find(x => x.id === id);
+                return m ? { id: m.id, name: m.name, price: m.price, qty } : null;
+            }).filter(Boolean);
+
+            const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Cash';
+            const upiRef = document.getElementById('upiRefInput').value.trim();
+
+            const today = new Date().toISOString().split('T')[0];
+            const isBulk = currentOrderMode === 'bulk';
+            const orderDate = isBulk ? (document.getElementById('bulkDate').value || today) : today;
+            const orderTime = isBulk ? (document.getElementById('bulkTime').value || '12:30') : (document.getElementById('takeawayTime').value || 'Now');
+            const note = isBulk ? document.getElementById('bulkNote').value.trim() : document.getElementById('takeawayNote').value.trim();
+            const guests = isBulk ? (document.getElementById('bulkGuests').value || '') : '';
+
+            const orders = getJSON(KEYS.ORDERS, []);
+            const orderId = `ORD-${1001 + orders.length}`;
+            const newOrder = {
+                orderId,
+                userId: session.userId,
+                customerName: session.name,
+                mobile: session.mobile,
+                mode: currentOrderMode,
+                date: orderDate,
+                time: orderTime,
+                guests,
+                note,
+                items,
+                total,
+                paymentMethod,
+                upiRef,
+                status: 'Pending',
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+
+            orders.unshift(newOrder);
+            setJSON(KEYS.ORDERS, orders);
+
+            // Clear user's cart
+            saveUserCart({});
+            closeCartDrawer();
+            showToast('Order Placed!', `${orderId} received (${paymentMethod}). We will alert you when it is Packed & Ready!`, 'success');
+
+            // Background sync NEW_ORDER to Google Sheets
+            bgSyncToSheet('NEW_ORDER', newOrder);
+
+            switchCustomerTab('orders');
+        }
+
+        function renderCustomerOrders() {
+            const session = getJSON(KEYS.SESSION, null);
+            if (!session || session.role !== 'customer') return;
+            const orders = getJSON(KEYS.ORDERS, []).filter(o => o.userId === session.userId);
+            const badge = document.getElementById('custOrdersCountBadge');
+            badge.textContent = orders.length;
+            badge.classList.toggle('hidden', orders.length === 0);
+
+            const container = document.getElementById('myOrdersContainer');
+            if (orders.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center border border-amber-100 text-sm text-gray-500">You have not placed any orders yet.</div>`;
+                return;
+            }
+
+            container.innerHTML = orders.map(o => {
+                const isReady = o.status === 'Ready for Pickup';
+                const statusClass = isReady
+                    ? 'bg-forest text-white'
+                    : o.status === 'Preparing'
+                        ? 'bg-saffron text-charcoal'
+                        : 'bg-amber-100 text-maroon';
+                return `
+                    <div class="bg-white rounded-2xl p-5 border ${isReady ? 'border-forest ring-2 ring-forest/20' : 'border-amber-200'} shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-heading font-extrabold text-charcoal">${o.orderId}</span>
+                                <span class="ml-2 text-xs font-bold uppercase text-saffron">${o.mode === 'bulk' ? 'Bulk Booking' : 'Takeaway'}</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${statusClass}">${o.status}</span>
+                        </div>
+                        <div class="text-xs text-gray-600">
+                            ${o.items.map(i => `${i.name} &times; ${i.qty}`).join(' &bull; ')}
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-gray-100 text-xs">
+                            <span class="text-gray-500">Pickup: <strong>${o.date} at ${o.time}</strong> &bull; ${o.paymentMethod}</span>
+                            <span class="font-heading font-extrabold text-base text-forest">₹${o.total}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================================
+           NOTIFICATIONS
+           ========================================================================= */
+        function syncNotifications(playSound = false) {
+            const session = getJSON(KEYS.SESSION, null);
+            if (!session || session.role !== 'customer') return;
+            const notifs = getJSON(KEYS.NOTIFS, []).filter(n => n.userId === session.userId);
+            const unread = notifs.filter(n => !n.read);
+
+            const badge = document.getElementById('notifBadge');
+            badge.textContent = unread.length;
+            badge.classList.toggle('hidden', unread.length === 0);
+
+            if (playSound && unread.length > lastSeenNotifCount) {
+                playReadyChime();
+                const latest = unread[0];
+                document.getElementById('liveReadyTitle').textContent = `${latest.orderId} — ${latest.title}`;
+                document.getElementById('liveReadyText').textContent = latest.message;
+                document.getElementById('liveReadyBanner').classList.remove('hidden');
+                showToast(latest.title, `${latest.orderId}: ${latest.message}`, 'success');
+            }
+            lastSeenNotifCount = unread.length;
+
+            const list = document.getElementById('notifList');
+            if (notifs.length === 0) {
+                list.innerHTML = `<div class="p-6 text-center text-sm text-gray-500">No alerts yet.</div>`;
+            } else {
+                list.innerHTML = notifs.map(n => `
+                    <div class="p-4 ${n.read ? 'bg-white' : 'bg-forestLight/50'}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-xs text-forest">${n.title}</span>
+                            <span class="text-[10px] text-gray-500">${n.orderId}</span>
+                        </div>
+                        <p class="text-xs text-charcoal mt-1">${n.message}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleNotifDropdown() {
+            document.getElementById('notifDropdown').classList.toggle('hidden');
+        }
+
+        function markAllNotificationsRead() {
+            const session = getJSON(KEYS.SESSION, null);
+            if (!session) return;
+            const notifs = getJSON(KEYS.NOTIFS, []).map(n => n.userId === session.userId ? { ...n, read: true } : n);
+            setJSON(KEYS.NOTIFS, notifs);
+            lastSeenNotifCount = 0;
+            syncNotifications(false);
+        }
+
+        function dismissReadyBanner() {
+            document.getElementById('liveReadyBanner').classList.add('hidden');
+        }
+
+        /* =========================================================================
+           ADMIN DASHBOARD
+           ========================================================================= */
+        function switchAdminSection(section) {
+            const isOrders = section === 'orders';
+            document.getElementById('adminOrdersPane').classList.toggle('hidden', !isOrders);
+            document.getElementById('adminOrderFilters').classList.toggle('hidden', !isOrders);
+            document.getElementById('adminStockPane').classList.toggle('hidden', isOrders);
+            document.getElementById('adminTabOrdersBtn').className = isOrders
+                ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-white transition'
+                : 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-600 hover:text-charcoal transition';
+            document.getElementById('adminTabStockBtn').className = !isOrders
+                ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest text-white transition'
+                : 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-gray-600 hover:text-charcoal transition';
+            if (!isOrders) renderAdminStock();
+        }
+
+        function setAdminFilter(filter) {
+            currentAdminFilter = filter;
+            document.querySelectorAll('.af-pill').forEach(btn => {
+                const active = btn.dataset.af === filter;
+                btn.className = active
+                    ? 'af-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-charcoal text-white'
+                    : 'af-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-gray-200 text-gray-700';
+            });
+            renderAdminDashboard();
+        }
+
+        function renderAdminDashboard() {
+            const allOrders = getJSON(KEYS.ORDERS, []);
+            document.getElementById('kpiTotal').textContent = allOrders.length;
+            document.getElementById('kpiPending').textContent = allOrders.filter(o => o.status === 'Pending' || o.status === 'Preparing').length;
+            document.getElementById('kpiReady').textContent = allOrders.filter(o => o.status === 'Ready for Pickup').length;
+            document.getElementById('kpiBulk').textContent = allOrders.filter(o => o.mode === 'bulk').length;
+            document.getElementById('kpiRevenue').textContent = `₹${allOrders.reduce((s, o) => s + (o.total || 0), 0)}`;
+
+            const filtered = allOrders.filter(o => {
+                if (currentAdminFilter === 'takeaway') return o.mode === 'takeaway';
+                if (currentAdminFilter === 'bulk') return o.mode === 'bulk';
+                if (currentAdminFilter === 'ready') return o.status === 'Ready for Pickup';
+                return true;
+            });
+
+            const pane = document.getElementById('adminOrdersPane');
+            if (filtered.length === 0) {
+                pane.innerHTML = `<div class="bg-white rounded-2xl p-10 text-center border border-amber-100 text-sm text-gray-500">No orders in this queue yet.</div>`;
+                return;
+            }
+
+            pane.innerHTML = filtered.map(o => {
+                const isReady = o.status === 'Ready for Pickup';
+                const waText = encodeURIComponent(`Hello ${o.customerName}, your Saravana Mess order ${o.orderId} is Packed & Ready for pickup!`);
+                return `
+                    <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-heading font-extrabold text-charcoal">${o.orderId}</span>
+                                <span class="ml-2 text-xs font-bold text-forest bg-forestLight px-2 py-0.5 rounded-full">${o.userId}</span>
+                                <span class="ml-2 text-xs font-semibold text-gray-600">${o.customerName} (${o.mobile})</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${isReady ? 'bg-forest text-white' : 'bg-amber-100 text-maroon'}">${o.status}</span>
+                        </div>
+                        <div class="text-xs text-gray-700">${o.items.map(i => `${i.name} &times; ${i.qty}`).join(' &bull; ')}</div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-100">
+                            <div class="text-xs text-gray-500">
+                                <strong>${o.mode === 'bulk' ? 'Bulk' : 'Takeaway'}</strong> &bull; ${o.date} ${o.time} &bull; ${o.paymentMethod} &bull; <strong class="text-forest">₹${o.total}</strong>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="updateOrderStatus('${o.orderId}', 'Preparing')" class="px-3 py-1.5 rounded-full bg-saffronLight text-maroon hover:bg-amber-200 text-xs font-bold transition">Preparing</button>
+                                <button onclick="confirmPackAndReady('${o.orderId}')" class="px-3.5 py-1.5 rounded-full bg-forest text-white hover:bg-forestDark text-xs font-bold transition">Confirm Pack &amp; Ready</button>
+                                <a href="https://wa.me/91${o.mobile}?text=${waText}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-green-600 text-white hover:bg-green-700 text-xs font-bold transition">WhatsApp</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            const orders = getJSON(KEYS.ORDERS, []);
+            const target = orders.find(o => o.orderId === orderId);
+            if (!target) return;
+            target.status = newStatus;
+            target.updatedAt = new Date().toISOString();
+            setJSON(KEYS.ORDERS, orders);
+
+            // Background sync STATUS_UPDATE to Google Sheets
+            bgSyncToSheet('STATUS_UPDATE', { orderId, status: newStatus });
+
+            showToast('Status Updated', `${orderId} is now ${newStatus}.`, 'info');
+            renderAdminDashboard();
+        }
+
+        function confirmPackAndReady(orderId) {
+            const orders = getJSON(KEYS.ORDERS, []);
+            const target = orders.find(o => o.orderId === orderId);
+            if (!target) return;
+            target.status = 'Ready for Pickup';
+            target.updatedAt = new Date().toISOString();
+            setJSON(KEYS.ORDERS, orders);
+
+            // Background sync STATUS_UPDATE to Google Sheets
+            bgSyncToSheet('STATUS_UPDATE', { orderId, status: 'Ready for Pickup' });
+
+            // Push live notification to specific User ID
+            const notifs = getJSON(KEYS.NOTIFS, []);
+            notifs.unshift({
+                id: `N-${Date.now()}`,
+                userId: target.userId,
+                orderId: target.orderId,
+                title: 'Packed & Ready for Pickup!',
+                message: `Your order is Packed & Ready for pickup at Saravana Mess!`,
+                pickupTime: `${target.date} ${target.time}`,
+                read: false,
+                createdAt: new Date().toISOString()
+            });
+            setJSON(KEYS.NOTIFS, notifs);
+
+            showToast('Alert Sent!', `${target.orderId} marked Packed & Ready. Notification sent to ${target.userId}.`, 'success');
+            renderAdminDashboard();
+        }
+
+        function renderAdminStock() {
+            const menu = getJSON(KEYS.MENU, DEFAULT_MENU);
+            document.getElementById('adminStockPane').innerHTML = menu.map(item => {
+                const fallbackUrl = `https://placehold.co/160x160/14532D/F59E0B?text=${encodeURIComponent(item.name)}`;
+                const imgUrl = getMenuItemImage(item) || fallbackUrl;
+                return `
+                <div class="bg-white rounded-2xl p-3.5 border border-amber-100 shadow-sm flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${imgUrl}"
+                             onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                             alt="${item.name}"
+                             class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-amber-200 bg-amber-50">
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-charcoal truncate">${item.name}</div>
+                            <div class="text-xs text-gray-500">₹${item.price} &bull; ${item.category}</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleStock('${item.id}')" class="px-3 py-1.5 rounded-full text-xs font-bold flex-shrink-0 transition ${item.inStock ? 'bg-forestLight text-forest border border-green-300' : 'bg-red-50 text-red-700 border border-red-200'}">
+                        ${item.inStock ? 'In Stock' : 'Out of Stock'}
+                    </button>
+                </div>
+            `}).join('');
+        }
+
+        function toggleStock(itemId) {
+            const menu = getJSON(KEYS.MENU, DEFAULT_MENU);
+            const target = menu.find(m => m.id === itemId);
+            if (!target) return;
+            target.inStock = !target.inStock;
+            setJSON(KEYS.MENU, menu);
+            renderAdminStock();
+
+            // Background sync STOCK_UPDATE to Google Sheets
+            bgSyncToSheet('STOCK_UPDATE', {
+                id: target.id,
+                name: target.name,
+                category: target.category,
+                price: target.price,
+                inStock: target.inStock
+            });
+
+            showToast('Stock Updated', `${target.name} is now ${target.inStock ? 'In Stock' : 'Out of Stock'}.`, 'info');
+        }
+
+        /* =========================================================================
+           GOOGLE APPS SCRIPT BACKGROUND RECORDING ENGINE
+           ========================================================================= */
+        const DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0nq7IfkcwV4WKPpB3dQ6Z8lggAtkI4hAXd-q4VZrvygunHDW8IN7Czb7i3zcZ_N2Wjw/exec';
+
+        function getAppsScriptUrl() {
+            return (localStorage.getItem(KEYS.SCRIPT_URL) || DEFAULT_SCRIPT_URL).trim();
+        }
+
+        function updateSyncDot() {
+            const dot = document.getElementById('headerSyncDot');
+            if (!dot) return;
+            dot.className = getAppsScriptUrl()
+                ? 'w-2 h-2 rounded-full bg-green-600'
+                : 'w-2 h-2 rounded-full bg-amber-500';
+        }
+
+        function renderSyncLogs() {
+            const logs = getJSON(KEYS.SYNC_LOGS, []);
+            const container = document.getElementById('syncLogsList');
+            if (!container) return;
+            if (logs.length === 0) {
+                container.innerHTML = `<div class="text-xs text-gray-500 text-center py-6">No sync events recorded yet.</div>`;
+                return;
+            }
+            container.innerHTML = logs.map(l => `
+                <div class="p-3 rounded-xl bg-cream border border-amber-200 text-xs">
+                    <div class="flex items-center justify-between font-bold">
+                        <span class="text-forest">${l.action}</span>
+                        <span class="text-[10px] ${l.status === 'Sent' ? 'text-green-700' : 'text-amber-700'}">${l.status}</span>
+                    </div>
+                    <div class="text-[10px] text-gray-500 mt-0.5">${l.time}</div>
+                </div>
+            `).join('');
+        }
+
+        async function bgSyncToSheet(action, payload) {
+            const url = getAppsScriptUrl();
+            const logs = getJSON(KEYS.SYNC_LOGS, []);
+            const entry = {
+                action,
+                status: url ? 'Sent' : 'Logged Locally (No URL)',
+                time: new Date().toLocaleTimeString()
+            };
+            logs.unshift(entry);
+            setJSON(KEYS.SYNC_LOGS, logs.slice(0, 30));
+            renderSyncLogs();
+
+            if (!url) return;
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action, timestamp: new Date().toISOString(), payload })
+                });
+            } catch (err) {
+                // Silent background failure so customer UX is never interrupted
+            }
+        }
+
+        function openAppsScriptDrawer() {
+            document.getElementById('appsScriptUrlInput').value = getAppsScriptUrl();
+            renderSyncLogs();
+            document.getElementById('appsScriptBackdrop').classList.remove('hidden');
+        }
+
+        function closeAppsScriptDrawer() {
+            document.getElementById('appsScriptBackdrop').classList.add('hidden');
+        }
+
+        function saveAppsScriptUrl() {
+            const url = document.getElementById('appsScriptUrlInput').value.trim();
+            localStorage.setItem(KEYS.SCRIPT_URL, url);
+            updateSyncDot();
+            showToast('URL Saved', url ? 'Apps Script background sync is active.' : 'Apps Script URL cleared.', 'success');
+        }
+
+        function testAppsScriptConnection() {
+            bgSyncToSheet('PING_TEST', { message: 'Saravana Mess test sync' });
+            showToast('Test Event Sent', 'Check Recent Background Sync Logs below.', 'info');
+        }
+
+        function clearSyncLogs() {
+            setJSON(KEYS.SYNC_LOGS, []);
+            renderSyncLogs();
+        }
+
+        /* =========================================================================
+           CROSS-TAB REAL-TIME SYNC (storage event + polling)
+           ========================================================================= */
+        window.addEventListener('storage', (e) => {
+            const session = getJSON(KEYS.SESSION, null);
+            if (!session) return;
+            if (e.key === KEYS.NOTIFS || e.key === KEYS.ORDERS) {
+                if (session.role === 'customer') {
+                    renderCustomerOrders();
+                    syncNotifications(true);
+                } else if (session.role === 'admin') {
+                    renderAdminDashboard();
+                }
+            }
+            if (e.key === KEYS.MENU && session.role === 'customer') {
+                renderMenu();
+            }
+        });
+
+        setInterval(() => {
+            const session = getJSON(KEYS.SESSION, null);
+            if (session && session.role === 'customer') {
+                syncNotifications(true);
+                renderCustomerOrders();
+            } else if (session && session.role === 'admin') {
+                renderAdminDashboard();
+            }
+        }, 2500);
+
+        // Close notification dropdown on outside click
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('notifDropdown');
+            const bell = document.getElementById('notifBellBtn');
+            if (dd && bell && !dd.contains(e.target) && !bell.contains(e.target)) {
+                dd.classList.add('hidden');
+            }
+        });
+
+        // Boot
+        initStorage();
+        syncVolumeControlsUI();
+        renderApp();
+    </script>
+</body>
+</html>
